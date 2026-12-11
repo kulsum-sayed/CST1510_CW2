@@ -30,6 +30,8 @@ if filtered.empty:
 else:
     st.line_chart(filtered.set_index("day")["sales"])
     st.dataframe(filtered, hide_index=True)
+    st.bar_chart(filtered.groupby("city")["sales"].sum())
+    
 
 
 # --- TRY IT ------------------------------------------------------------------
